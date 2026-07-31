@@ -91,6 +91,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:site", content: "@ConsultingIksd" },
     ],
     links: [
+      // Warm up the font origins during HTML parse so the font request isn't
+      // stuck behind DNS + TLS once the CSS finally asks for it.
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "stylesheet",
+        // Only the weights actually used: Cormorant 400 (+italic) for display
+        // headings, Inter 400/500/600/700 for UI. Was 11 files, now 6.
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;500;600;700&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,

@@ -47,10 +47,10 @@ export function Navbar() {
           paddingBottom: shrunk ? 8 : 18,
           paddingLeft: shrunk ? 14 : 26,
           paddingRight: shrunk ? 14 : 26,
-          backdropFilter: shrunk
-            ? "blur(32px) saturate(180%)"
-            : "blur(20px) saturate(140%)",
         }}
+        // backdrop-filter is deliberately left to the static `.glass` class:
+        // animating the blur radius makes the compositor re-blur everything
+        // behind the bar on every frame of the transition.
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         className="glass flex items-center justify-between rounded-full"
       >

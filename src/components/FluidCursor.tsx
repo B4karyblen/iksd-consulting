@@ -14,17 +14,37 @@ export function FluidCursor() {
     if (window.matchMedia("(hover: none)").matches) return;
     setEnabled(true);
 
+    let frame = 0;
+    let lastTarget: Element | null = null;
+
     const move = (e: MouseEvent) => {
+      // Motion values write straight to the DOM without a React render, so the
+      // position itself is cheap to update on every event.
       x.set(e.clientX);
       y.set(e.clientY);
-      const el = e.target as HTMLElement | null;
-      const interactive = el?.closest(
-        "a, button, [data-cursor='hover'], img, [role='button']",
-      );
-      setVariant(interactive ? "hover" : "default");
+
+      // The hover test walks the DOM tree, so only re-run it when the pointer
+      // actually crosses onto a different element — and at most once a frame.
+      const el = e.target as Element | null;
+      if (el === lastTarget) return;
+      lastTarget = el;
+      if (frame) return;
+
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const interactive = lastTarget?.closest(
+          "a, button, [data-cursor='hover'], img, [role='button']",
+        );
+        const next = interactive ? "hover" : "default";
+        setVariant((prev) => (prev === next ? prev : next));
+      });
     };
-    window.addEventListener("mousemove", move);
-    return () => window.removeEventListener("mousemove", move);
+
+    window.addEventListener("mousemove", move, { passive: true });
+    return () => {
+      window.removeEventListener("mousemove", move);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, [x, y]);
 
   if (!enabled) return null;

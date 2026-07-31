@@ -1,7 +1,40 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import { HeroCanvas } from "../HeroCanvas";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { MagneticButton } from "../MagneticButton";
+
+// three + drei is ~1.1MB of JS for a decorative shape. Splitting it out keeps
+// it off the critical path so the hero copy paints without waiting on WebGL.
+const HeroCanvas = lazy(() =>
+  import("../HeroCanvas").then((m) => ({ default: m.HeroCanvas })),
+);
+
+/**
+ * Loads the WebGL hero only where it won't hurt: skips reduced-motion users,
+ * small screens and low-core devices, and waits for an idle moment so the
+ * canvas never competes with first paint.
+ */
+function useHeroCanvasEnabled() {
+  const [enabled, setEnabled] = useState(false);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const smallScreen = window.matchMedia("(max-width: 768px)").matches;
+    const cores = navigator.hardwareConcurrency ?? 8;
+    if (reducedMotion || smallScreen || cores <= 4) return;
+
+    const start = () => setEnabled(true);
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(start, { timeout: 1500 });
+      return () => window.cancelIdleCallback?.(id);
+    }
+    const id = window.setTimeout(start, 300);
+    return () => window.clearTimeout(id);
+  }, []);
+
+  return enabled;
+}
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -9,6 +42,22 @@ export function Hero() {
   const y = useTransform(scrollYProgress, [0, 1], [0, 200]);
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [1, 0.92]);
+
+  const canvasEnabled = useHeroCanvasEnabled();
+  const [inView, setInView] = useState(true);
+
+  // Stop driving the render loop once the hero leaves the screen — otherwise it
+  // keeps drawing at 60fps behind five other sections.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "100px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
@@ -23,7 +72,11 @@ export function Hero() {
       />
       {/* 3D canvas */}
       <div className="absolute inset-0 -z-10">
-        <HeroCanvas />
+        {canvasEnabled && (
+          <Suspense fallback={null}>
+            <HeroCanvas active={inView} />
+          </Suspense>
+        )}
       </div>
 
       <motion.div
@@ -69,7 +122,7 @@ export function Hero() {
           transition={{ duration: 1.2, delay: 1.5, ease: [0.16, 1, 0.3, 1] }}
           className="mt-10 flex flex-wrap items-center justify-center gap-4"
         >
-          <MagneticButton variant="primary" as="a" href="#work">
+          <MagneticButton variant="primary" as="a" href="#services">
             Nos solutions
           </MagneticButton>
           <MagneticButton variant="ghost" as="a" href="#contact">
