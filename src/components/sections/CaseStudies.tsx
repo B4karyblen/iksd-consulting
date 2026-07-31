@@ -5,51 +5,46 @@ import { Reveal } from "../Reveal";
 const projects = [
   {
     n: "01",
-    client: "Helios Labs",
-    title: "Light, encoded.",
-    tag: "Brand · Motion · Web",
+    client: "Pôle Système d'Information",
+    title: "Logiciels, web et intégration.",
+    tag: "Développement · CMS · Intégration",
+    body: "Développement et intégration de briques logicielles pour des solutions complètes, ainsi que la conception de sites web dynamiques, principalement sur des CMS.",
     bg: "linear-gradient(135deg, #0c7d84 0%, #035257 100%)",
     accent: "#fff3ca",
   },
   {
     n: "02",
-    client: "Northwind",
-    title: "A new altitude for cargo.",
-    tag: "Identity · 3D",
+    client: "Pôle Système & Réseau",
+    title: "Infrastructures, câblage et serveurs.",
+    tag: "Réseau · Serveurs · Sécurité",
+    body: "Étude, conception et réalisation d'infrastructures système et réseau : câblage, réseau internet, installation et configuration de serveurs avec tous les services réseau de base.",
     bg: "linear-gradient(135deg, #253135 0%, #0a0f12 100%)",
     accent: "#f5a83f",
   },
   {
     n: "03",
-    client: "Atelier Sora",
-    title: "Couture, in code.",
-    tag: "Editorial · Engineering",
+    client: "Pôle Communication & Commerce",
+    title: "Visibilité et accompagnement commercial.",
+    tag: "Communication · Vente · Licences",
+    body: "Communication et visibilité sur nos offres de service, ainsi que la vente de matériels et de logiciels.",
     bg: "linear-gradient(135deg, #fbf8f3 0%, #ece5d6 100%)",
     accent: "#0c7d84",
     light: true,
-  },
-  {
-    n: "04",
-    client: "Pulse Health",
-    title: "Care, made tangible.",
-    tag: "Product · Brand",
-    bg: "linear-gradient(135deg, #035257 0%, #0c7d84 100%)",
-    accent: "#fff3ca",
   },
 ];
 
 export function CaseStudies() {
   return (
-    <section id="work" className="relative px-6 pt-32">
+    <section id="expertise" className="relative px-6 pt-32">
       <div className="mx-auto max-w-7xl">
         <Reveal className="mb-16 max-w-3xl">
           <span className="text-xs uppercase tracking-[0.3em] text-teal">
-            01 — Selected Work
+            01 — Notre organisation
           </span>
           <h2 className="font-display mt-4 text-5xl md:text-7xl leading-[0.95] text-balance">
-            Studies in
+            Trois pôles,
             <br />
-            <em className="italic text-foreground/70">deliberate craft.</em>
+            <em className="italic text-foreground/70">une seule expertise.</em>
           </h2>
         </Reveal>
       </div>
@@ -105,6 +100,9 @@ function StickyCard({
               <p className="mt-6 text-sm uppercase tracking-[0.25em] opacity-70">
                 {project.tag}
               </p>
+              <p className="mt-4 max-w-md text-sm leading-relaxed opacity-80">
+                {project.body}
+              </p>
             </div>
           </div>
 
@@ -115,7 +113,7 @@ function StickyCard({
             >
               {project.n}
             </div>
-            <span className="sr-only">{`Case ${index + 1} of ${total}`}</span>
+            <span className="sr-only">{`Pôle ${index + 1} sur ${total}`}</span>
           </div>
         </div>
       </motion.div>

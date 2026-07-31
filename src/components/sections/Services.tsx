@@ -3,34 +3,40 @@ import { Reveal } from "../Reveal";
 
 const cells = [
   {
-    title: "Brand Systems",
-    body: "Identity, voice, and design systems that scale across every surface.",
+    title: "Conseil & Expertise",
+    body: "Nos prestations de conseil couvrent toutes les étapes d'une organisation, du niveau opérationnel jusqu'au niveau stratégique, en passant par le niveau décisionnel.",
     span: "md:col-span-2 md:row-span-2",
     accent: "teal",
   },
   {
-    title: "Motion",
-    body: "Choreographed transitions that turn interfaces into stories.",
+    title: "Développement & Intégration",
+    body: "Développement d'applications, sites web dynamiques et intégration de composants logiciels, menés en méthode agile.",
     span: "md:col-span-1",
     accent: "saffron",
   },
   {
-    title: "3D & WebGL",
-    body: "Real-time experiences with shaders, particles and physical materials.",
+    title: "Infrastructures",
+    body: "Étude, conception et réalisation d'infrastructures système et réseau : câblage, serveurs, sécurité.",
     span: "md:col-span-1",
     accent: "amber",
   },
   {
-    title: "Web Engineering",
-    body: "Performant, type-safe React, edge runtimes, sub-second LCP.",
+    title: "Gestion d'entreprise",
+    body: "Solutions ERP, BPM et GED pour couvrir les fonctions essentielles de votre entreprise et fiabiliser vos processus métiers.",
     span: "md:col-span-2",
     accent: "teal",
   },
   {
-    title: "Art Direction",
-    body: "Photography, typography and editorial structure.",
+    title: "Analytiques & Data",
+    body: "Collecte, gouvernance et exploitation de vos données grâce à la Business Intelligence, au cloud et au Machine Learning.",
     span: "md:col-span-1",
     accent: "saffron",
+  },
+  {
+    title: "Assistance & Support",
+    body: "Support et maintenance assurés par une équipe d'experts disponible et réactive, sur les architectures que nous déployons ou auditons.",
+    span: "md:col-span-1",
+    accent: "amber",
   },
 ];
 
@@ -40,12 +46,12 @@ export function Services() {
       <div className="mx-auto max-w-7xl">
         <Reveal className="mb-16 max-w-3xl">
           <span className="text-xs uppercase tracking-[0.3em] text-teal">
-            02 — Capabilities
+            02 — Nos services
           </span>
           <h2 className="font-display mt-4 text-5xl md:text-7xl leading-[0.95] text-balance">
-            A full studio,
+            Vos projets IT,
             <br />
-            <em className="italic text-foreground/70">end to end.</em>
+            <em className="italic text-foreground/70">de bout en bout.</em>
           </h2>
         </Reveal>
 

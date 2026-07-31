@@ -12,16 +12,17 @@ import { Contact } from "@/components/sections/Contact";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Aurora Studio — Cinematic digital experiences" },
+      { title: "IKSD Consulting — Conseil & stratégie IT en management d'organisation" },
       {
         name: "description",
         content:
-          "Aurora is a digital studio crafting cinematic brand systems, motion design and 3D web experiences for ambitious brands.",
+          "IKSD Consulting accompagne les entreprises du Mali dans leur transformation digitale : conseil, développement, infrastructures et data, avec une expertise IT et Open Source depuis 2014.",
       },
-      { property: "og:title", content: "Aurora Studio" },
+      { property: "og:title", content: "IKSD Consulting" },
       {
         property: "og:description",
-        content: "Cinematic brand systems, motion and 3D for ambitious brands.",
+        content:
+          "Entreprise de Services du Numérique (ESN) au Mali — conseil, développement, infrastructures et data.",
       },
       { property: "og:type", content: "website" },
     ],

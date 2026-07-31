@@ -3,10 +3,10 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
 const stats = [
-  { k: "47", l: "Brands shipped" },
-  { k: "12", l: "Awwwards" },
-  { k: "98", l: "FCP score" },
-  { k: "06", l: "Years in motion" },
+  { k: "2014", l: "Année de fondation" },
+  { k: "3", l: "Pôles d'expertise" },
+  { k: "7", l: "Partenaires" },
+  { k: "4", l: "Domaines de services" },
 ];
 
 export function Studio() {
@@ -18,28 +18,30 @@ export function Studio() {
   const y = useTransform(scrollYProgress, [0, 1], [80, -80]);
 
   return (
-    <section id="studio" ref={ref} className="relative px-6 py-32 md:py-48">
+    <section id="about" ref={ref} className="relative px-6 py-32 md:py-48">
       <div className="mx-auto grid max-w-7xl gap-16 md:grid-cols-12 md:gap-12 items-start">
         <Reveal className="md:col-span-5 md:sticky md:top-32">
           <span className="text-xs uppercase tracking-[0.3em] text-teal">
-            03 — The Studio
+            03 — Qui sommes-nous
           </span>
           <h2 className="font-display mt-4 text-5xl md:text-6xl leading-[0.95] text-balance">
-            Six designers, engineers and storytellers.
-            <em className="italic text-foreground/70"> One craft.</em>
+            Des consultants experts,
+            <em className="italic text-foreground/70"> à l'écoute de vos enjeux.</em>
           </h2>
         </Reveal>
 
         <motion.div style={{ y }} className="md:col-span-7 space-y-6">
           <p className="text-lg md:text-xl leading-relaxed text-foreground/80 max-w-xl">
-            Aurora is a small, deliberate studio. We work with a handful of
-            partners each year — long enough to learn the work, short enough to
-            keep every project on the front of our minds.
+            Fondée en 2014, IKSD Consulting est une entreprise de services du
+            numérique (ESN) de premier plan au Mali. Notre expertise se situe
+            au cœur des solutions IT et Open Source, au service de la
+            transformation digitale de nos clients.
           </p>
           <p className="text-base text-foreground/65 leading-relaxed max-w-xl">
-            From identity to interaction, every detail is considered: the
-            timing of a fade, the weight of a serif, the easing of a scroll.
-            That obsession is the work.
+            Nos consultants possèdent un riche bagage professionnel dans
+            divers secteurs d'activité. Cette expertise diversifiée nous
+            permet de comprendre vos exigences spécifiques et de rester à
+            l'avant-garde des solutions numériques.
           </p>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-8">

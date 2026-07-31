@@ -2,9 +2,9 @@ import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const links = [
-  { label: "Work", href: "#work", id: "work" },
+  { label: "Expertise", href: "#expertise", id: "expertise" },
   { label: "Services", href: "#services", id: "services" },
-  { label: "Studio", href: "#studio", id: "studio" },
+  { label: "À propos", href: "#about", id: "about" },
   { label: "Contact", href: "#contact", id: "contact" },
 ];
 
@@ -61,7 +61,7 @@ export function Navbar() {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="font-display tracking-tight"
           >
-            Aurora&nbsp;/&nbsp;Studio
+            IKSD&nbsp;/&nbsp;Consulting
           </motion.span>
         </a>
         <ul className="hidden md:flex items-center gap-1">
@@ -96,7 +96,7 @@ export function Navbar() {
           data-cursor="hover"
           className="rounded-full bg-bone px-4 py-2 text-xs font-medium uppercase tracking-wider text-background hover:bg-saffron transition-colors"
         >
-          Start a project
+          Démarrer un projet
         </a>
       </motion.nav>
     </motion.header>
